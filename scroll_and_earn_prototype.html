@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scroll & Earn — Prototype</title>
+<style>
+:root{--ink:#21183d;--purple:#7542c7;--purple2:#9b6be0;--lav:#f0e8fb;--mint:#dff7ee;--green:#20a985;--yellow:#fff0c9;--pink:#ffedf2;--muted:#77718a;--line:#eee9f4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f0ff,#f1fbf7 55%,#fff2f5);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}.app{max-width:1120px;margin:auto;padding:28px 22px 38px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#8e5bdb,#6135b4);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 7px 18px #7542c733}.tag{background:#fff9;border:1px solid #fff;padding:9px 14px;border-radius:99px;font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:225px 1fr;gap:22px}.sidebar,.main{background:#ffffffc9;border:1px solid #fff;border-radius:28px;box-shadow:0 18px 55px #6c4a8b12}.sidebar{padding:20px 14px;display:flex;flex-direction:column;min-height:680px}.profile{display:flex;align-items:center;gap:10px;padding:6px 8px 24px}.avatar{width:40px;height:40px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:20px}.profile strong{display:block;font-size:13px}.profile small{color:var(--muted);font-size:11px}.nav{display:grid;gap:7px}.nav button{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;background:transparent;color:#77718a;text-align:left;font-weight:650;font-size:13px}.nav button.active,.nav button:hover{background:var(--lav);color:var(--purple)}.nav span{font-size:18px;width:22px;text-align:center}.side-note{margin-top:auto;padding:15px;border-radius:18px;background:linear-gradient(140deg,#f1e8ff,#fff0f4);font-size:12px;line-height:1.5}.side-note b{display:block;font-size:13px;margin-bottom:4px}.main{padding:28px;min-height:680px}.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}.eyebrow{color:var(--purple);font-weight:800;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}.heading{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin:5px 0 22px}.heading h1{font-size:29px;letter-spacing:-1.1px;margin:0 0 6px}.heading p{margin:0;color:var(--muted);font-size:13px}.date-pill{background:#f8f4fc;border:1px solid var(--line);border-radius:99px;padding:9px 12px;color:var(--muted);font-size:11px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:17px}.panel{border:1px solid var(--line);border-radius:22px;padding:20px;background:#fff}.screen-card{background:linear-gradient(145deg,#f1e8ff,#f8f1ff 65%,#fff);position:relative;overflow:hidden}.screen-card:after{content:"✦";position:absolute;right:20px;top:12px;font-size:26px;color:#f0bd42}.panel-title{font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px}.ring-wrap{display:flex;justify-content:center;padding:17px 0 14px}.ring{width:160px;height:160px;border-radius:50%;background:conic-gradient(var(--purple) 0 68%,#dfd0f2 68% 100%);display:grid;place-items:center;position:relative}.ring:before{content:"";position:absolute;inset:10px;background:#faf7ff;border-radius:50%}.ring-inner{position:relative;text-align:center}.ring-inner strong{display:block;font-size:31px;letter-spacing:-1px}.ring-inner span{font-size:12px;color:var(--muted)}.primary{width:100%;padding:13px 15px;border-radius:14px;background:linear-gradient(90deg,#8751d0,#6336b7);color:white;font-weight:750;font-size:13px;box-shadow:0 8px 18px #7542c733}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.quick{border-radius:15px;padding:12px 7px;text-align:center;background:#e7f5ff;font-size:11px;font-weight:700}.quick:nth-child(2){background:#e3f8ef}.quick:nth-child(3){background:#fff0e2}.quick span{display:block;font-size:20px;margin-bottom:5px}.streak{margin-top:12px;border-radius:14px;background:#fff;padding:11px 13px;display:flex;justify-content:space-between;font-size:12px;font-weight:700}.streak span{color:var(--muted);font-weight:600}.wallet-card{background:linear-gradient(145deg,#e7fbf3,#f2fff9)}.wallet-ring{width:145px;height:145px;margin:19px auto;border:10px solid #bce9d9;border-top-color:var(--green);border-right-color:var(--green);border-radius:50%;display:grid;place-items:center;text-align:center}.wallet-ring strong{font-size:28px;display:block}.wallet-ring span{font-size:12px;color:var(--muted)}.wallet-row{display:flex;justify-content:space-between;padding:12px 13px;border-radius:13px;background:#fff;margin-top:9px;font-size:12px;font-weight:700}.wallet-row span{color:var(--muted);font-weight:600}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-head h2{font-size:16px;margin:0}.section-head small{color:var(--muted)}.mission-list{display:grid;gap:10px}.mission{display:flex;align-items:center;gap:13px;padding:13px;border:1px solid var(--line);border-radius:17px;background:#fff}.mission.done{background:#f2fbf7;border-color:#d5f1e5}.mission-icon{width:43px;height:43px;border-radius:13px;background:#eee5ff;display:grid;place-items:center;font-size:21px}.mission:nth-child(2) .mission-icon{background:#e3f3ff}.mission:nth-child(3) .mission-icon{background:#e1f8eb}.mission-info{flex:1}.mission-info b{font-size:12px;display:block}.mission-info small{font-size:11px;color:var(--muted)}.reward{background:var(--yellow);color:#8c6820;padding:6px 9px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap}.check{width:22px;height:22px;accent-color:var(--purple)}.complete{margin-top:13px;width:100%;padding:13px;border-radius:14px;background:#dcd5e5;color:#81788e;font-weight:800}.complete.ready{background:linear-gradient(90deg,#8751d0,#6336b7);color:white}
+.progress-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.chart{height:190px;display:flex;align-items:flex-end;justify-content:space-around;padding:15px 8px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#f1edf5 38px)}.bar-wrap{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;font-size:10px;color:var(--muted)}.bar{width:28px;border-radius:8px 8px 2px 2px;background:linear-gradient(#aa80e5,#7542c7);min-height:12px}.stat{background:linear-gradient(140deg,#fff1f4,#fff9f0)}.stat strong{font-size:30px;display:block;margin:10px 0 3px}.stat p{font-size:12px;color:var(--muted);line-height:1.5}.toggle{appearance:none;width:42px;height:24px;border-radius:99px;background:#d9d3e1;position:relative;vertical-align:middle;transition:.2s}.toggle:before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:white;left:3px;top:3px;transition:.2s;box-shadow:0 1px 4px #0002}.toggle:checked{background:var(--purple)}.toggle:checked:before{left:21px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#251b3d;color:white;padding:12px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 8px 30px #21183d33}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:760px){.app{padding:14px}.layout{display:block}.sidebar{min-height:0;padding:10px;position:sticky;top:8px;z-index:5;margin-bottom:13px;border-radius:20px}.profile,.side-note{display:none}.nav{display:flex;justify-content:space-around}.nav button{padding:10px 9px;display:grid;gap:3px;justify-items:center;font-size:10px}.nav span{font-size:17px}.main{padding:19px;min-height:650px}.heading h1{font-size:24px}.hero,.progress-grid{grid-template-columns:1fr}.tag{display:none}}
+@media(max-width:420px){.main{padding:15px}.heading{display:block}.date-pill{display:inline-block;margin-top:10px}.mission{gap:8px;padding:10px}.mission-icon{width:37px;height:37px}.reward{font-size:10px;padding:5px 7px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="brand"><div class="logo">⌁</div>scroll & earn</div><div class="tag">✦ A little focus goes a long way</div></header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="profile"><div class="avatar">👩🏻‍💻</div><div><strong>Hey, Sara!</strong><small>You're doing great ✨</small></div></div>
+      <nav class="nav">
+        <button class="active" data-page="home"><span>⌂</span>Home</button>
+        <button data-page="missions"><span>☑</span>Missions</button>
+        <button data-page="wallet"><span>▣</span>Wallet</button>
+        <button data-page="progress"><span>▥</span>Progress</button>
+      </nav>
+      <div class="side-note"><b>💡 Tiny tip</b>Finish one small task before opening your favorite app. Your future self will thank you!</div>
+    </aside>
+    <main class="main">
+      <section class="page active" id="home">
+        <div class="eyebrow">Your focus, your reward</div>
+        <div class="heading"><div><h1>Make your time count.</h1><p>Complete study tasks and earn social media time!</p></div><div class="date-pill">📅 Monday, Nov 30</div></div>
+        <div class="hero">
+          <div class="panel screen-card">
+            <div class="panel-title">⏳ Today's screen time</div>
+            <div class="ring-wrap"><div class="ring"><div class="ring-inner"><strong id="availableHome">45 min</strong><span>Available</span></div></div></div>
+            <button class="primary" onclick="showPage('missions')">View daily missions&nbsp; →</button>
+            <div class="quick-grid"><div class="quick"><span>🔒</span>Lock Apps</div><div class="quick"><span>📊</span>Progress</div><div class="quick"><span>🔥</span>Streak</div></div>
+            <div class="streak">🔥 Daily streak <span>3 days&nbsp; ›</span></div>
+          </div>
+          <div class="panel wallet-card">
+            <div class="panel-title">👛 My time wallet</div>
+            <div class="wallet-ring"><div><strong id="walletHome">45 min</strong><span>Earned</span></div></div>
+            <div class="wallet-row">🪙 Time bank <span id="bankHome">1h 15m</span></div>
+            <div class="wallet-row" onclick="showPage('wallet')" style="cursor:pointer">⏵ Cash out time <b>›</b></div>
+            <div class="wallet-row">🔒 Lock apps <input class="toggle" type="checkbox" checked aria-label="Lock apps"></div>
+          </div>
+        </div>
+        <div class="section-head"><h2>Today's missions</h2><small>Small steps add up</small></div>
+        <div class="mission-list" id="homeMissions"></div>
+      </section>
+      <section class="page" id="missions">
+        <div class="eyebrow">Earn your scroll time</div><div class="heading"><div><h1>Daily missions</h1><p>Complete your study tasks to earn screen time.</p></div></div>
+        <div class="mission-list" id="missionList"></div>
+        <button class="complete" id="completeBtn" onclick="completeTasks()">Complete tasks & earn time</button>
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:12px">Tick a task when you've finished it. Your earned minutes will be added to your wallet.</p>
+      </section>
+      <section class="page" id="wallet">
+        <div class="eyebrow">Your reward balance</div><div class="heading"><div><h1>My time wallet</h1><p>Your earned social media time, all in one place.</p></div></div>
+        <div class="panel wallet-card" style="text-align:center"><div class="panel-title" style="justify-content:center">👛 Total available time</div><div class="wallet-ring"><div><strong id="walletBig">45 min</strong><span>Ready to use</span></div></div><div class="wallet-row">🪙 Time bank <span id="bankBig">1h 15m</span></div><div class="wallet-row">✨ Earned this week <span>2h 40m</span></div></div>
+        <div class="section-head"><h2>Manage your time</h2></div>
+        <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><b style="font-size:13px">Lock distracting apps</b><div style="font-size:11px;color:var(--muted);margin-top:4px">Stay focused while studying</div></div><input class="toggle" id="lockToggle" type="checkbox" checked aria-label="Lock distracting apps"></div></div>
+        <button class="primary" style="margin-top:13px" onclick="cashOut()">▶ &nbsp;Use 15 minutes</button>
+      </section>
+      <section class="page" id="progress">
+        <div class="eyebrow">Look how far you've come</div><div class="heading"><div><h1>Progress track</h1><p>See your study progress and screen time usage.</p></div></div>
+        <div class="progress-grid">
+          <div class="panel"><div class="panel-title">▥ This week's screen time</div><div class="chart"><div class="bar-wrap"><div class="bar" style="height:35%"></div>Mon</div><div class="bar-wrap"><div class="bar" style="height:49%"></div>Tue</div><div class="bar-wrap"><div class="bar" style="height:68%"></div>Wed</div><div class="bar-wrap"><div class="bar" style="height:88%"></div>Thu</div><div class="bar-wrap"><div class="bar" style="height:57%"></div>Fri</div></div><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:9px"><span>0 min</span><span>30 min</span><span>60 min</span></div></div>
+          <div class="panel stat"><div class="panel-title">🏆 Keep it up!</div><strong>30% lower</strong><p>Your screen time is 30% lower than last week. Keep building healthy habits!</p><div style="font-size:28px">🌱 ✨</div></div>
+        </div>
+        <div class="section-head"><h2>Your achievements</h2></div>
+        <div class="panel"><div style="display:flex;justify-content:space-between;padding:8px 0;font-size:12px"><b>🔥 3-day streak</b><span style="color:var(--green)">Unlocked</span></div><div style="height:1px;background:var(--line)"></div><div style="display:flex;justify-content:space-between;padding:12px 0 4px;font-size:12px"><b>📚 First 2-hour study mission</b><span style="color:var(--green)">Unlocked</span></div></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const tasks=[
+ {name:"Study for 2 hours",detail:"Focus session",reward:15,icon:"📖"},
+ {name:"Finish History Assignment",detail:"30 minutes",reward:30,icon:"💻"},
+ {name:"Read 10 pages",detail:"A little reading goes a long way",reward:5,icon:"📗"}
+];
+let checked=[false,false,false],earned=45,bank=75;
+function mins(n){return n>=60?Math.floor(n/60)+"h "+(n%60)+"m":n+" min"}
+function taskMarkup(t,i){return `<div class="mission ${checked[i]?'done':''}"><div class="mission-icon">${t.icon}</div><div class="mission-info"><b>${t.name}</b><small>${t.detail}</small></div><span class="reward">+${t.reward} min</span><input class="check" type="checkbox" ${checked[i]?'checked':''} onchange="toggleTask(${i},this.checked)" aria-label="Mark ${t.name} complete"></div>`}
+function renderTasks(){document.getElementById('missionList').innerHTML=tasks.map(taskMarkup).join('');document.getElementById('homeMissions').innerHTML=tasks.map((t,i)=>taskMarkup(t,i)).join('');let ready=checked.some(Boolean);document.getElementById('completeBtn').classList.toggle('ready',ready)}
+function toggleTask(i,v){checked[i]=v;renderTasks()}
+function updateWallet(){['walletHome','walletBig','availableHome'].forEach(id=>document.getElementById(id).textContent=mins(earned));['bankHome','bankBig'].forEach(id=>document.getElementById(id).textContent=mins(bank))}
+function completeTasks(){let total=checked.reduce((s,v,i)=>s+(v?tasks[i].reward:0),0);if(!total){toast('Choose a mission first ✨');return}earned+=total;bank+=total;checked=[false,false,false];renderTasks();updateWallet();toast(`Amazing! ${total} minutes added to your wallet 🎉`)}
+function cashOut(){if(earned<15){toast('Complete a mission to earn more time!');return}earned-=15;bank=Math.max(0,bank-15);updateWallet();toast('15 minutes are ready to use ✨')}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+renderTasks();updateWallet();
+</script>
+</body>
+</html>
